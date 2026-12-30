@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { SparklesIcon, SlidersHorizontalIcon, Download01Icon, Copy01Icon, Tick02Icon, Move01Icon, GridViewIcon } from '@hugeicons/core-free-icons';
+import { SparklesIcon, SlidersHorizontalIcon, Download01Icon, Copy01Icon, Tick02Icon, Move01Icon, GridViewIcon, CodeIcon } from '@hugeicons/core-free-icons';
 import { GlassNav, GlassBox, GlassButton, GlassSegmented, GlassSlider, GlassSwitch, GlassInput, GlassDialog, LiquidGlass, canRefract } from '@evelocore/liquid-glass';
 import '@evelocore/liquid-glass/styles.css';
 import './style.css';
 import { WallpaperPicker } from './WallpaperPicker';
 
 const Icon = ({ icon }: { icon: IconSvgElement }) => <HugeiconsIcon icon={icon} size={20} strokeWidth={1.8} />;
-const sections = [['lens', 'Lens', SparklesIcon], ['tune', 'Tune', SlidersHorizontalIcon], ['more', 'More', GridViewIcon], ['install', 'Install', Download01Icon]] as const;
+const sections = [['lens', 'Lens', SparklesIcon], ['tune', 'Tune', SlidersHorizontalIcon], ['more', 'More', GridViewIcon], ['guide', 'Guide', CodeIcon], ['install', 'Install', Download01Icon]] as const;
 const command = 'npm i @evelocore/liquid-glass';
 
 function App() {
@@ -102,6 +102,44 @@ function App() {
               <LiquidGlass radius={28} {...edge} className="raw g-text">Build your own with LiquidGlass</LiquidGlass>
             </div>
           </div>
+        </section>
+
+        <section id="guide" className="guide">
+          <div>
+            <p className="eyebrow">A quick start guide</p>
+            <h2>Make your own liquid glass UI</h2>
+            <p>Install the package, import the stylesheet, and add glass components to your React app.</p>
+          </div>
+          <div className="guide-grid">
+            <GlassBox className="guide-card">
+              <span className="step">01 / Install</span>
+              <h3>Add the package</h3>
+              <pre><code>npm install @evelocore/liquid-glass</code></pre>
+            </GlassBox>
+            <GlassBox className="guide-card">
+              <span className="step">02 / Import</span>
+              <h3>Load the components and styles</h3>
+              <pre><code>{'import { GlassBox, GlassButton, GlassNav } from "@evelocore/liquid-glass";\nimport "@evelocore/liquid-glass/styles.css";'}</code></pre>
+            </GlassBox>
+            <GlassBox className="guide-card wide">
+              <span className="step">03 / Compose</span>
+              <h3>Use components in your page</h3>
+              <pre><code>{'export function App() {\n  return (\n    <GlassBox radius={28} style={{ maxWidth: 420 }}>\n      <h2>Hello, glass</h2>\n      <p>Put any React content inside.</p>\n      <GlassButton onClick={() => alert("Hello!")}>\n        Get started\n      </GlassButton>\n    </GlassBox>\n  );\n}'}</code></pre>
+            </GlassBox>
+            <GlassBox className="guide-card">
+              <span className="step">04 / Customize</span>
+              <h3>Control the appearance</h3>
+              <pre><code>{'<GlassBox\n  radius={28}\n  blur={2}\n  style={{ maxWidth: 420, padding: 24 }}\n>'}</code></pre>
+              <p>Position components with your own CSS. Glass components do not set page layout.</p>
+            </GlassBox>
+            <GlassBox className="guide-card">
+              <span className="step">05 / Navigate</span>
+              <h3>Create a glass nav</h3>
+              <pre><code>{'<GlassNav\n  orientation="vertical"\n  collapsible\n  items={[\n    { text: "Home", icon: <HomeIcon /> },\n    { text: "Settings", icon: <SettingsIcon /> },\n  ]}\n/>'}</code></pre>
+              <p>Pass any React node as an icon. Handle navigation in each item's <code>onSelect</code>.</p>
+            </GlassBox>
+          </div>
+          <p className="guide-note">Tip: use a colourful image or gradient behind the glass to make the refraction stand out. Live edge refraction is available in Chromium browsers; other browsers use the blur fallback.</p>
         </section>
 
         <section id="install" className="install">

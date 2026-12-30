@@ -49,6 +49,19 @@ p{margin:0;max-width:52ch;font-size:1.15rem;text-shadow:0 1px 8px rgb(0 0 40/.7)
 .accent{display:flex;align-items:center;gap:10px;font-weight:600}
 .accent input{width:44px;height:32px;padding:0;border:0;background:none;cursor:pointer}
 
+/* usage guide */
+.guide{gap:20px}
+.guide>div:first-child{display:grid;gap:10px}
+.eyebrow,.step{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgb(255 255 255/.72)}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.glass.guide-card{min-width:0;padding:18px;}
+.guide-card.wide{grid-column:1/-1}
+.guide-card h3{margin:8px 0 12px;font-size:1.1rem}
+.guide-card pre{max-width:100%;margin:0;padding:12px;border-radius:12px;overflow:auto;background:rgb(0 0 20/.48);color:#fff;font: .82rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.guide-card p{margin-top:10px;font-size:.92rem}
+.guide-note{font-size:.95rem}
+@media(max-width:650px){.guide-grid{grid-template-columns:minmax(0,1fr)}.guide-card.wide{grid-column:auto}.guide-card{padding:14px}.guide-card pre{font-size:.74rem}}
+
 /* wallpaper picker */
 .walls{position:fixed;z-index:20;top:16px;right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .glass.walls-list{width:220px;max-height:calc(100vh - 110px);box-sizing:border-box}

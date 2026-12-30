@@ -2,6 +2,7 @@
   "name": "@evelocore/liquid-glass",
   "version": "0.1.1",
   "description": "Liquid glass React components with real edge refraction",
+  "author": "Evelocore",
   "license": "MIT",
   "type": "module",
   "exports": {
