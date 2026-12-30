@@ -42,7 +42,7 @@ export function WallpaperPicker() {
     <div className="walls">
       <GlassButton round label="Change wallpaper" onClick={() => setOpen(!open)}><HugeiconsIcon icon={Image01Icon} size={22} /></GlassButton>
       {open && (
-        <GlassBox radius={26} scrollable className="walls-list" style={{ padding: 12 }}>
+        <GlassBox radius={26} scrollable className="walls-list" contentClassName="walls-scroll" style={{ padding: 12 }}>
           {wallpapers.map(([name, f]) => (
             <button key={name} type="button" aria-pressed={file === f} onClick={() => setFile(f)}>
               <span className="thumb" style={f ? { backgroundImage: `url("${url(f)}")` } : undefined} />
