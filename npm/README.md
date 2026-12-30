@@ -3,16 +3,23 @@
 Liquid glass React components with real edge refraction.
 
 ```bash
-npm i @evelocore/liquid-glass lucide-react
+npm i @evelocore/liquid-glass
 ```
 
 ```tsx
-import { User } from 'lucide-react';
 import { GlassNav } from '@evelocore/liquid-glass';
 import '@evelocore/liquid-glass/styles.css';
 
+// any ReactNode works as an icon; no icon library is needed
+const userIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+);
+
 <GlassNav
-  items={[{ icon: <User />, text: 'User', onSelect: () => {} }]}
+  items={[{ icon: userIcon, text: 'User', onSelect: () => {} }]}
   orientation="vertical"
   className="my-nav" // position it with your own CSS
 />

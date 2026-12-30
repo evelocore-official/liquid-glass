@@ -9,7 +9,7 @@ import { WallpaperPicker } from './WallpaperPicker';
 
 const Icon = ({ icon }: { icon: IconSvgElement }) => <HugeiconsIcon icon={icon} size={20} strokeWidth={1.8} />;
 const sections = [['lens', 'Lens', SparklesIcon], ['tune', 'Tune', SlidersHorizontalIcon], ['install', 'Install', Download01Icon]] as const;
-const command = 'npm i @evelocore/liquid-glass lucide-react';
+const command = 'npm i @evelocore/liquid-glass';
 
 function App() {
   const [active, setActive] = useState(0);
@@ -51,7 +51,7 @@ function App() {
     <>
       <WallpaperPicker />
       <GlassNav className="rail" orientation="vertical" collapsible items={items} active={active} />
-      <GlassNav className="dock" showLabels items={items} active={active} />
+      <GlassNav className="dock" items={items} active={active} />
 
       <main>
         <section id="lens" className="hero">

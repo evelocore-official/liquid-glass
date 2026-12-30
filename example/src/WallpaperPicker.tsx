@@ -5,18 +5,18 @@ import { GlassBox, GlassButton } from '@evelocore/liquid-glass';
 
 // Files in public/wallpapers. Add a line here for each new one. An empty file means the CSS colour bands.
 const wallpapers = [
-  ['Colour bands', ''],
+  ['Bands', ''],
+  ['Windows', 'windows-11-dark.png'],
   ['Circles', 'circles-gradient.png'],
   ['Halo', 'halo-campaign.jpg'],
-  ['macOS black', 'macos-27-black.png'],
-  ['macOS golden', 'macos-27-golden.png'],
+  ['Mac black', 'macos-27-black.png'],
+  ['Mac gold', 'macos-27-golden.png'],
   ['Hydrangea', 'maomao-hydrangea.jpg'],
-  ['Movie poster', 'maomao-movie-poster.jpg'],
+  ['Poster', 'maomao-movie-poster.jpg'],
   ['Minecraft', 'minecraft-deep.jpg'],
-  ['Ninja Kamui Oni 1', 'ninja-kamui-oni-1.jpg'],
-  ['Ninja Kamui Oni 2', 'ninja-kamui-oni-2.jpg'],
-  ['Ninja Kamui Oni 3', 'ninja-kamui-oni-3.jpg'],
-  ['Windows dark', 'windows-11-dark.png'],
+  ['Oni 1', 'ninja-kamui-oni-1.jpg'],
+  ['Oni 2', 'ninja-kamui-oni-2.jpg'],
+  ['Oni 3', 'ninja-kamui-oni-3.jpg'],
 ] as const;
 const url = (file: string) => `${import.meta.env.BASE_URL}wallpapers/${file}`;
 const saved = () => { try { return localStorage.getItem('wallpaper') ?? 'windows-11-dark.png'; } catch { return 'windows-11-dark.png'; } };
@@ -46,7 +46,7 @@ export function WallpaperPicker() {
           {wallpapers.map(([name, f]) => (
             <button key={name} type="button" aria-pressed={file === f} onClick={() => setFile(f)}>
               <span className="thumb" style={f ? { backgroundImage: `url("${url(f)}")` } : undefined} />
-              {name}
+              <span className="name">{name}</span>
             </button>
           ))}
         </GlassBox>

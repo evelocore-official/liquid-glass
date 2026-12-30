@@ -5,10 +5,10 @@ React components with a liquid glass look and edge refraction. Read this before 
 ## Setup
 
 ```bash
-npm i @evelocore/liquid-glass lucide-react
+npm i @evelocore/liquid-glass
 ```
 
-Peer dependencies: `react >=18`, `react-dom >=18`, `lucide-react >=0.400.0`. ESM only.
+Peer dependencies: `react >=18`, `react-dom >=18`. No icon library is needed. ESM only.
 
 Import the stylesheet once, at the app entry (Next.js: `app/layout.tsx`):
 
@@ -33,8 +33,16 @@ A navigation bar with a sliding highlight.
 
 ```tsx
 import { useState } from 'react';
-import { User, Mail } from 'lucide-react';
 import { GlassNav } from '@evelocore/liquid-glass';
+
+// any ReactNode works as an icon; these are plain inline SVGs
+const icon = (d: string) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+const userIcon = icon('M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 8 0 0 1 16 0');
+const mailIcon = icon('M3 5h18v14H3zM3 7l9 6 9-6');
 
 export function Nav() {
   const [active, setActive] = useState(0);
@@ -46,8 +54,8 @@ export function Nav() {
       onActiveChange={setActive}
       style={{ position: 'fixed', left: 12, top: '50%', translate: '0 -50%' }}
       items={[
-        { icon: <User />, text: 'User', onSelect: () => console.log('user') },
-        { icon: <Mail />, text: 'Mail' },
+        { icon: userIcon, text: 'User', onSelect: () => console.log('user') },
+        { icon: mailIcon, text: 'Mail' },
       ]}
     />
   );
@@ -81,6 +89,8 @@ A glass card. Takes all `div` attributes plus:
 | `depth` | `28` | Width of the bending edge, px |
 | `strength` | `40` | How hard the edge bends |
 | `tint` | built-in sheen | CSS background of the glass |
+| `scrollable` | `false` | Scroll the content with a glass scrollbar; set a `maxHeight` |
+| `contentClassName` | none | Classes for the inner scroller (only with `scrollable`), for grid, flex or gap |
 
 Default padding is 20px; change it with `style={{ padding: 8 }}`.
 
