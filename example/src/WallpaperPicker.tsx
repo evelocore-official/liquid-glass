@@ -13,10 +13,13 @@ const wallpapers = [
   ['Hydrangea', 'maomao-hydrangea.jpg'],
   ['Movie poster', 'maomao-movie-poster.jpg'],
   ['Minecraft', 'minecraft-deep.jpg'],
+  ['Ninja Kamui Oni 1', 'ninja-kamui-oni-1.jpg'],
+  ['Ninja Kamui Oni 2', 'ninja-kamui-oni-2.jpg'],
+  ['Ninja Kamui Oni 3', 'ninja-kamui-oni-3.jpg'],
   ['Windows dark', 'windows-11-dark.png'],
 ] as const;
 const url = (file: string) => `${import.meta.env.BASE_URL}wallpapers/${file}`;
-const saved = () => { try { return localStorage.getItem('wallpaper') ?? ''; } catch { return ''; } };
+const saved = () => { try { return localStorage.getItem('wallpaper') ?? 'windows-11-dark.png'; } catch { return 'windows-11-dark.png'; } };
 
 export function WallpaperPicker() {
   const [open, setOpen] = useState(false);
@@ -39,7 +42,7 @@ export function WallpaperPicker() {
     <div className="walls">
       <GlassButton round label="Change wallpaper" onClick={() => setOpen(!open)}><HugeiconsIcon icon={Image01Icon} size={22} /></GlassButton>
       {open && (
-        <GlassBox radius={26} className="walls-list" style={{ padding: 12 }}>
+        <GlassBox radius={26} scrollable className="walls-list" style={{ padding: 12 }}>
           {wallpapers.map(([name, f]) => (
             <button key={name} type="button" aria-pressed={file === f} onClick={() => setFile(f)}>
               <span className="thumb" style={f ? { backgroundImage: `url("${url(f)}")` } : undefined} />
