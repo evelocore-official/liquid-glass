@@ -55,9 +55,10 @@ export function GlassNav({ items, orientation = 'horizontal', active, defaultAct
             <button type="button" className="gn-btn" aria-expanded={open} aria-label={open ? 'Collapse menu' : 'Expand menu'} onClick={() => setOpen(!open)}>
               <span className="gn-face">
                 <span className="gn-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden
+                    style={{ transform: open ? 'rotateY(180deg)' : 'rotateY(0deg)', transition: 'transform .3s ease-in-out' }}><path d="M4 12h16M14 6l6 6-6 6" /></svg>
                 </span>
-                <span className="gn-text" aria-hidden>Menu</span>
+                <span className="gn-text" aria-hidden>Collapse</span>
               </span>
             </button>
           )}

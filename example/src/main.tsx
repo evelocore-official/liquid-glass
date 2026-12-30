@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { SparklesIcon, SlidersHorizontalIcon, Download01Icon, Copy01Icon, Tick02Icon, Move01Icon } from '@hugeicons/core-free-icons';
-import { GlassNav, GlassBox, GlassButton, GlassSegmented, GlassSlider, canRefract } from '@evelocore/liquid-glass';
+import { SparklesIcon, SlidersHorizontalIcon, Download01Icon, Copy01Icon, Tick02Icon, Move01Icon, GridViewIcon } from '@hugeicons/core-free-icons';
+import { GlassNav, GlassBox, GlassButton, GlassSegmented, GlassSlider, GlassSwitch, GlassInput, GlassDialog, LiquidGlass, canRefract } from '@evelocore/liquid-glass';
 import '@evelocore/liquid-glass/styles.css';
 import './style.css';
 import { WallpaperPicker } from './WallpaperPicker';
 
 const Icon = ({ icon }: { icon: IconSvgElement }) => <HugeiconsIcon icon={icon} size={20} strokeWidth={1.8} />;
-const sections = [['lens', 'Lens', SparklesIcon], ['tune', 'Tune', SlidersHorizontalIcon], ['install', 'Install', Download01Icon]] as const;
+const sections = [['lens', 'Lens', SparklesIcon], ['tune', 'Tune', SlidersHorizontalIcon], ['more', 'More', GridViewIcon], ['install', 'Install', Download01Icon]] as const;
 const command = 'npm i @evelocore/liquid-glass';
 
 function App() {
@@ -19,6 +19,7 @@ function App() {
   const [direction, setDirection] = useState<'Horizontal' | 'Vertical'>('Horizontal');
   const [names, setNames] = useState<'Icons' | 'Names'>('Icons');
   const [copied, setCopied] = useState(false);
+  const [accent, setAccent] = useState('#30d158');
   const grab = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -80,6 +81,29 @@ function App() {
           </div>
         </section>
 
+        <section id="more" className="more">
+          <h2>More glass</h2>
+          <div className="samples">
+            <div>
+              <h3>Switch</h3>
+              <GlassSwitch label="Notifications" accent={accent} />
+              <label className="accent">Accent colour<input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} /></label>
+            </div>
+            <div>
+              <h3>Search field</h3>
+              <GlassInput placeholder="Search" />
+            </div>
+            <div>
+              <h3>Dialog</h3>
+              <GlassDialog />
+            </div>
+            <div>
+              <h3>Base glass</h3>
+              <LiquidGlass radius={28} {...edge} className="raw g-text">Build your own with LiquidGlass</LiquidGlass>
+            </div>
+          </div>
+        </section>
+
         <section id="install" className="install">
           <h2>Put it in your app</h2>
           <GlassBox {...edge} className="command">
@@ -88,6 +112,11 @@ function App() {
               <Icon icon={copied ? Tick02Icon : Copy01Icon} />{copied ? 'Copied' : 'Copy'}
             </GlassButton>
           </GlassBox>
+          <div>
+            <GlassButton href={`${import.meta.env.BASE_URL}AGENTS.md`} download="AGENTS.md">
+              <Icon icon={Download01Icon} />Download AGENTS.md
+            </GlassButton>
+          </div>
         </section>
       </main>
     </>

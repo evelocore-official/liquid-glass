@@ -44,6 +44,10 @@ div.glass.g-box{box-shadow:0 20px 45px -14px rgb(0 20 60/.32)}
 /* Firefox has no ::-webkit-scrollbar. Keep these inside the query: in Chrome they would override the rules above. */
 @supports not selector(::-webkit-scrollbar){.g-scroll{scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.6) rgb(255 255 255/.12)}}
 
+/* search field: no outline on the input itself; the whole bar gets a soft rim while it has focus */
+.glass.g-search input:focus,.glass.g-search input:focus-visible{outline:none}
+div.glass.g-search:focus-within{box-shadow:0 0 0 2px rgb(255 255 255/.7),0 18px 40px -8px rgb(0 10 60/.38)}
+
 /* premium nav */
 button:not(:disabled){cursor:pointer}
 span.lens,button.g-selected{background:linear-gradient(160deg,rgb(255 255 255/.45),rgb(255 255 255/.12) 45%,rgb(80 160 255/.3));

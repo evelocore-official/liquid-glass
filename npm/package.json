@@ -9,7 +9,7 @@
     "./styles.css": "./dist/styles.css"
   },
   "types": "./dist/types/index.d.ts",
-  "files": ["dist", "AGENTS.md"],
+  "files": ["dist"],
   "sideEffects": ["*.css"],
   "keywords": ["react", "liquid glass", "glassmorphism", "refraction", "ui"],
   "publishConfig": { "access": "public" },

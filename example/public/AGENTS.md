@@ -106,10 +106,10 @@ The base element. Takes all `div` attributes plus `radius` (20), `depth`, `stren
 
 | Component | Props | Notes |
 |---|---|---|
-| `GlassButton` | `children`, `href?`, `onClick?`, `label?`, `round?`, `tint?` | Renders `<a>` if `href` is set. Give `label` for icon-only buttons. No `className`, `type` or `disabled`. |
+| `GlassButton` | `children`, `href?`, `download?`, `onClick?`, `label?`, `round?`, `tint?` | Renders `<a>` if `href` is set; `download` (with `href`) saves the file under that name. Give `label` for icon-only buttons. No `className`, `type` or `disabled`. |
 | `GlassSegmented` | `options: readonly string[]`, `value`, `onChange(value)`, `label` | All required. Controlled. |
 | `GlassSlider` | `value: number` (0 to 100), `onChange(value)`, `label` | All required. Controlled. |
-| `GlassSwitch` | `label: string` | Keeps its own state, starts on. **No `checked` or `onChange`**, so the app cannot read it. |
+| `GlassSwitch` | `label: string`, `accent?: string` | `accent` is the CSS colour of the track when on (default `#30d158`). Keeps its own state, starts on. **No `checked` or `onChange`**, so the app cannot read it. |
 | `GlassInput` | `placeholder: string` | Search field. **No `value` or `onChange`**, so the app cannot read it. |
 | `GlassDialog` | none | **Demo only**: fixed button and text. For a real dialog, use `<dialog>` with a `GlassBox` inside. |
 

@@ -41,6 +41,14 @@ p{margin:0;max-width:52ch;font-size:1.15rem;text-shadow:0 1px 8px rgb(0 0 40/.7)
 .glass.command{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px}
 .command code{font-size:clamp(.95rem,2.5vw,1.3rem);overflow-wrap:anywhere}
 
+/* one sample of each remaining component */
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
+.samples>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.samples h3{margin:0;font-size:1.15rem;text-shadow:0 1px 8px rgb(0 0 40/.7)}
+.glass.raw{padding:24px;font-weight:600}
+.accent{display:flex;align-items:center;gap:10px;font-weight:600}
+.accent input{width:44px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+
 /* wallpaper picker */
 .walls{position:fixed;z-index:20;top:16px;right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .glass.walls-list{width:220px;max-height:calc(100vh - 110px);box-sizing:border-box}
