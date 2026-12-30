@@ -16,4 +16,5 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'lucide-react'],
   },
   server: { fs: { allow: ['..'] } },
+  base: '/liquid-glass/',
 });
