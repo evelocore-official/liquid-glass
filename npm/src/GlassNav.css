@@ -1,0 +1,39 @@
+/* Layered so a consumer's utility classes (e.g. Tailwind) can override placement and display. */
+/* Fix the layer order here: this file can load before Tailwind, and its reset must not beat our padding. */
+@layer theme, base, components, utilities;
+@layer components {
+  .gn{display:inline-flex;--gap:10px;--h:44px}
+  .gn>.glass{flex:1;transition:width .3s ease-in-out}
+  .gn-track{display:flex;flex-direction:column;gap:var(--gap)}
+  .gn-horizontal .gn-track{flex-direction:row}
+  .gn-list{position:relative;display:flex;gap:var(--gap)}
+  .gn-vertical .gn-list{flex-direction:column}
+
+  .gn-btn{position:relative;flex:none;width:44px;height:var(--h);padding:0;border:0;border-radius:999px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:width .3s ease-in-out}
+  .gn-vertical.gn-named .gn-btn{width:192px}
+  .gn-horizontal.gn-named .gn-btn{width:120px}
+  .gn-face{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 12px;overflow:hidden;border-radius:inherit;transition:scale .3s}
+  .gn-icon{display:grid;flex:none;place-items:center;width:20px;height:20px}
+  .gn-icon>svg{width:20px;height:20px}
+  .gn-text{white-space:nowrap;opacity:0;transition:opacity .3s}
+  .gn-named .gn-text{opacity:1}
+
+  /* name under the icon; buttons share the available width */
+  .gn-stacked{--gap:0px;--h:48px}
+  .gn-stacked .gn-list{flex:1}
+  .gn-stacked .gn-btn{flex:1 1 0;width:auto;min-width:56px;font-size:12px}
+  .gn-stacked .gn-face{position:static;width:100%;height:100%;flex-direction:column;justify-content:center;gap:0;padding:0}
+
+  .gn-lens{position:absolute;top:0;left:0;width:44px;height:var(--h);border-radius:999px;translate:calc(var(--i) * (100% + var(--gap))) 0}
+  .gn-vertical .gn-lens{width:100%;translate:0 calc(var(--i) * (100% + var(--gap)))}
+  .gn-horizontal.gn-named .gn-lens{width:120px}
+  .gn-stacked .gn-lens{width:calc(100% / var(--n))!important}
+  .gn-lens[hidden]{display:none}
+
+  /* dock magnify: hovered button and its neighbours scale up, no movement */
+  .gn-magnify .gn-btn:has(+.gn-btn:hover)>.gn-face,.gn-magnify .gn-btn:hover+.gn-btn>.gn-face{scale:1.1}
+  .gn-magnify .gn-btn:not([aria-current]):is(:hover,:focus-visible)>.gn-face{scale:1.18}
+  .gn-btn:active>.gn-face{scale:.95}
+
+  @media (prefers-reduced-motion:reduce){.gn *{transition:none!important}}
+}

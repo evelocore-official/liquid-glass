@@ -1,0 +1,48 @@
+/* Bold hard-edged colour bands: refraction is easiest to see where edges cross the glass. */
+:root{--cobalt:#1b33b8;--cyan:#12a9c4;--tangerine:#f26a1b;--pink:#e63d7d;--ink:#0b1240}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5;
+  background:
+    radial-gradient(circle at 82% 16%,var(--tangerine) 0 16vmax,transparent calc(16vmax + 1px)),
+    radial-gradient(circle at 8% 78%,var(--pink) 0 22vmax,transparent calc(22vmax + 1px)),
+    repeating-linear-gradient(115deg,var(--cobalt) 0 90px,var(--ink) 90px 150px,var(--cyan) 150px 174px);
+  background-attachment:fixed}
+main{max-width:1040px;margin:0 auto;padding:0 24px 140px}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:64px 0}
+h1{margin:0;font-size:clamp(3.2rem,10vw,8.5rem);font-weight:800;line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+h2{margin:0;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.05}
+p{margin:0;max-width:52ch;font-size:1.15rem;text-shadow:0 1px 8px rgb(0 0 40/.7)}
+
+/* draggable lens, resting over the headline */
+.hero{position:relative}
+.lens-handle{position:absolute;z-index:2;right:8%;top:28%;width:180px;cursor:grab;touch-action:none;user-select:none;border-radius:90px}
+.lens-handle:active{cursor:grabbing}
+.lens-handle:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.glass.orb{width:180px;height:180px;box-sizing:border-box;display:grid;place-items:center}
+
+.tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-content:center;align-items:stretch}
+.glass.panel{display:flex;flex-direction:column;gap:20px;padding:32px}
+.panel label{display:grid;gap:10px;font-weight:600}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;min-height:340px}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+.glass.command{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px}
+.command code{font-size:clamp(.95rem,2.5vw,1.3rem);overflow-wrap:anywhere}
+
+/* wallpaper picker */
+.walls{position:fixed;z-index:20;top:16px;right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.glass.walls-list{display:grid;gap:4px;width:220px;max-height:calc(100vh - 110px);overflow-y:auto;box-sizing:border-box}
+.walls-list button{display:flex;align-items:center;gap:12px;padding:6px;border:0;border-radius:16px;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.walls-list button:hover,.walls-list button[aria-pressed=true]{background:rgb(255 255 255/.22)}
+.thumb{flex:none;width:56px;height:36px;border-radius:10px;background:repeating-linear-gradient(115deg,var(--cobalt) 0 10px,var(--ink) 10px 16px,var(--cyan) 16px 19px);background-size:cover;background-position:center}
+
+/* GlassNav does not position itself */
+.gn.rail{position:fixed;z-index:10;left:16px;top:50%;translate:0 -50%}
+.gn.dock{display:none}
+@media (min-width:800px){main{padding-inline:110px}}
+@media (max-width:799px){
+  .gn.rail{display:none}
+  .gn.dock{display:flex;position:fixed;z-index:10;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .lens-handle{right:0;top:12%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

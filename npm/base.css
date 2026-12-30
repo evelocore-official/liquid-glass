@@ -1,0 +1,24 @@
+:root{--ink:#10132b;--card:rgb(255 255 255/.93);--tint:rgb(255 255 255/.34)}
+:root[data-theme=dark]{--ink:#f4f5ff;--card:rgb(22 24 44/.93);--tint:rgb(16 18 38/.42)}
+
+/* small reset, only inside glass elements */
+@layer base{
+  :where(.glass,.glass *){box-sizing:border-box;margin:0;padding:0;border:0 solid}
+  :where(.glass :is(button,input)){background:transparent;color:inherit;font:inherit;letter-spacing:inherit}
+  :where(.glass svg){display:block}
+  :where(.glass a){color:inherit;text-decoration:inherit}
+  :where(.glass [hidden]){display:none}
+}
+.glass :focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.glass{position:relative;isolation:isolate;box-shadow:0 8px 28px rgb(0 0 20/.22)}
+.backdrop,.shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+.backdrop{background:var(--tint);box-shadow:inset 0 0 12px rgb(0 0 0/.12),inset 0 -2px 6px rgb(255 255 255/.25)}
+.clear>.backdrop{background:rgb(255 255 255/.07)}
+.shine{background:radial-gradient(120px circle at var(--x,-200px) var(--y,-200px),rgb(255 255 255/.35),transparent 70%)}
+.shine::after,.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(135deg,#fff,rgb(255 255 255/.1) 32%,rgb(255 255 255/.05) 68%,rgb(255 255 255/.85));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.backdrop{-webkit-backdrop-filter:blur(6px) saturate(1.6);backdrop-filter:blur(6px) saturate(1.6)}}
+.spring{transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+.spring:hover{transform:scale(1.06)}.spring:active{transform:scale(.93)}
+.lens{position:absolute;background:rgb(255 255 255/.28);box-shadow:inset 0 0 8px rgb(255 255 255/.5),0 2px 8px rgb(0 0 0/.18);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-reduced-motion:reduce){.glass,.glass *{transition:none!important;animation:none!important}.spring:hover,.spring:active{transform:none}}
+@media (prefers-reduced-transparency:reduce){.backdrop{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.shine{background:none}}

@@ -1,0 +1,36 @@
+{
+  "name": "@evelocore/liquid-glass",
+  "version": "0.1.0",
+  "description": "Liquid glass React components with real edge refraction",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/types/index.d.ts", "import": "./dist/index.js" },
+    "./styles.css": "./dist/styles.css"
+  },
+  "types": "./dist/types/index.d.ts",
+  "files": ["dist", "AGENTS.md"],
+  "sideEffects": ["*.css"],
+  "keywords": ["react", "liquid glass", "glassmorphism", "refraction", "ui"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "esbuild index.ts --bundle --format=esm --packages=external --jsx=automatic --loader:.css=empty --banner:js=\"'use client';\" --outfile=dist/index.js && tsc -p tsconfig.json && tailwindcss -i styles.css -o dist/styles.css --minify",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "lucide-react": ">=0.400.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+/* Builds dist/styles.css. No global reset, so it won't restyle the rest of your app. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+/* in "components" so your own Tailwind utilities always win */
+@import "tailwindcss/utilities.css" layer(components) source(none);
+@source "./src";
+@import "./base.css";
+@import "./src/glass.css";
+@import "./src/GlassNav.css";
