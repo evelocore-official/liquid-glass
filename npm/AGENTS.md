@@ -2,6 +2,8 @@
 
 React components with a liquid glass look and edge refraction. Read this before writing code that uses the package. Only the exports and props listed here exist; do not invent others.
 
+**Live demo:** [View the component showcase](https://evelocore-official.github.io/liquid-glass/).
+
 ## Setup
 
 ```bash

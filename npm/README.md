@@ -4,6 +4,8 @@ Liquid glass UI components for React, with live edge refraction, soft blur, and 
 
 Build glass-style navigation, panels, buttons, and controls without bringing in a separate icon library or requiring Tailwind CSS in your application.
 
+**Live demo:** [View the component showcase](https://evelocore-official.github.io/liquid-glass/).
+
 ## Installation
 
 ```bash
